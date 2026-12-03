@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Galatassarrafo FC — Pro Clubs | E-Sports.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="public/crest.png" type="image/png">
+  <link rel="apple-touch-icon" href="public/crest.png">
+  <link rel="stylesheet" href="styles.css?v=poster-exact-1">
+  <link rel="stylesheet" href="poster.css?v=roster-8">
+  <title>Galatassarrafo FC | Pro Clubs</title>
+</head>
+<body class="poster-page">
+  <main class="poster-shell" aria-label="Página inicial do Galatassarrafo FC">
+    <div class="poster-artwork">
+      <img class="poster-art" src="public/reference-atmosphere.png" alt="Galatassarrafo FC — Pro Clubs e E-Sports. Matchday, Títulos, Elenco, Recrutamento, Escalação, Instagram, Resultados e Contato Oficial.">
+
+    <div class="sr-only" id="activity" data-state="offline" aria-live="polite">
+      <strong id="activityLabel">OFFLINE</strong>
+      <span id="activityCopy">Fora do horário de jogos</span>
+      <span id="nextSession"></span>
+    </div>
+
+    <button class="hotspot hotspot-matchday" data-page="matchday" aria-label="MATCHDAY — jogos da noite"></button>
+    <button class="hotspot hotspot-titles" data-page="titles" aria-label="Títulos — Conquistas do Time"></button>
+    <button class="hotspot hotspot-roster" data-page="roster" aria-label="Elenco — Conheça o Time"></button>
+    <button class="hotspot hotspot-recruitment" data-page="recruitment" aria-label="Recrutamento — Vagas no Elenco"></button>
+    <button class="hotspot hotspot-lineup" data-page="lineup" aria-label="Escalação — Jogadores e posições"><span class="hotspot-icon" aria-hidden="true"><svg viewBox="0 0 64 48"><rect x="5" y="5" width="54" height="38" rx="2"/><path d="M32 5v38M32 15a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM5 15h10v18H5M59 15H49v18h10M5 19h4v10H5M59 19h-4v10h4"/></svg></span><span class="hotspot-copy"><strong>ESCALAÇÃO</strong><small>Jogadores Titulares</small></span><span class="hotspot-arrow" aria-hidden="true">›</span></button>
+    <button class="hotspot hotspot-instagram" data-page="instagram" aria-label="Instagram oficial — Siga nosso Time"></button>
+    <button class="hotspot hotspot-results" data-page="results" aria-label="Resultados — Jogos e Estatísticas"></button>
+    <button class="hotspot hotspot-contact" id="contactButton" aria-label="Contato Oficial — Amistosos, Parcerias e Oportunidades"></button>
+    </div>
+  </main>
+
+  <dialog id="pageDialog" class="page-dialog"><div class="dialog-shell"><div class="dialog-topbar"><button type="button" class="dialog-home" id="dialogHome"><span aria-hidden="true">⌂</span> VOLTAR AO INÍCIO</button><button type="button" class="dialog-close" id="dialogClose" aria-label="Fechar">×</button></div><div class="dialog-content" id="dialogContent"></div></div></dialog>
+  <dialog id="imageZoomDialog" class="image-zoom-dialog" aria-label="Imagem ampliada"><div class="image-zoom-shell"><button type="button" class="image-zoom-close" id="imageZoomClose" aria-label="Fechar imagem ampliada">×</button><div class="image-zoom-viewport"><img id="imageZoomImage" src="" alt=""></div><div class="image-zoom-footer"><p id="imageZoomCaption"></p><button type="button" id="imageZoomToggle" class="image-zoom-toggle">VER IMAGEM COMPLETA</button></div></div></dialog>
+  <dialog id="infoDialog" class="info-dialog"><div class="info-box"><div class="dialog-topbar"><button type="button" class="dialog-home" id="infoHome"><span aria-hidden="true">⌂</span> VOLTAR AO INÍCIO</button><button type="button" class="dialog-close" id="infoClose" aria-label="Fechar">×</button></div><span class="info-mark">GS</span><h2>Contato em configuração</h2><p>O canal oficial será disponibilizado quando os dados do clube forem cadastrados.</p><button id="infoConfirm" type="button">ENTENDI</button></div></dialog>
+  <script src="data/client-config.js?v=roster-8"></script>
+  <script src="app.js?v=roster-8" defer></script>
+</body>
+</html>

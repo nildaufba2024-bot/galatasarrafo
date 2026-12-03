@@ -1,0 +1,10 @@
+{
+  "name": "galatassarrafo-fc",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "check": "node --check app.js && node --check sw.js && node --check scripts/serve.mjs && node --check scripts/hours-check.mjs",
+    "test:hours": "node scripts/hours-check.mjs"
+  }
+}
