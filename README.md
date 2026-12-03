@@ -6,6 +6,12 @@ Prévia isolada da matriz TR Cardápio para Pro Clubs / E-Sports. A tela inicial
 
 Requer Node.js 18 ou superior. Execute `npm run dev` e abra `http://127.0.0.1:4176/`. A prévia e o service worker ficam apenas neste projeto; nenhum deploy foi feito.
 
+## Deploy na Vercel
+
+O site é estático e não precisa de etapa de build. Importe este repositório do GitHub na Vercel, mantenha o diretório raiz como `./`, selecione o preset `Other` e deixe os comandos de instalação e build vazios. Se a tela pedir o diretório de saída, use `.`. O arquivo `vercel.json` configura cabeçalhos de segurança básicos e evita cache antigo no HTML, manifesto e service worker.
+
+Depois da importação, cada push para a branch `main` gera um novo deploy pela integração Git da Vercel. O domínio e a conexão com a conta Vercel precisam ser definidos no painel da conta.
+
 ## Configuração oficial
 
 A tela inicial exibe a imagem enviada em `public/reference-atmosphere.png`; os cartões são botões reais sobre a arte. Títulos abre `public/titles-poster.png`, Recrutamento abre `public/recruitment-poster.png` e Escalação abre `public/lineup-poster.png`; as imagens podem ser ampliadas. O escudo separado está em `public/crest.png`. O Instagram oficial está configurado em `data/client-config.js`. Sem número oficial, o botão de contato informa que o canal está em configuração.
