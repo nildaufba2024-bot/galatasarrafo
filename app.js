@@ -84,6 +84,18 @@
   }
   const pageDialog = $('#pageDialog'), infoDialog = $('#infoDialog');
   const imageZoomDialog = $('#imageZoomDialog');
+  const bottomNavMarkup = `<nav class="site-bottom-nav" aria-label="Navegação principal"><button type="button" data-nav-home aria-label="Ir para o início"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5.5 9v11h13V9M9 20v-6h6v6"/></svg><span>Início</span></button><button type="button" data-nav-page="matchday" aria-label="Abrir jogos da noite"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></svg><span>Jogos</span></button><button type="button" data-nav-page="roster" aria-label="Abrir elenco"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 4v2"/></svg><span>Elenco</span></button><button type="button" data-nav-page="titles" aria-label="Abrir títulos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 12v5M8 21h8M9 17h6"/></svg><span>Títulos</span></button><button type="button" data-nav-more aria-expanded="false" aria-label="Mais seções"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Mais</span></button><div class="bottom-more-menu" hidden><button type="button" data-nav-page="recruitment"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="9" r="5"/><path d="m14 13 7 7M8 9h4M10 7v4"/></svg>Recrutamento</button><button type="button" data-nav-page="lineup"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM3 8h3v8H3m18-8h-3v8h3"/></svg>Escalação</button><button type="button" data-nav-page="results"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V12h4v8M10 20V8h4v12M16 20V4h4v16M3 20h18"/></svg>Resultados</button><button type="button" data-nav-page="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r=".7"/></svg>Instagram</button></div></nav>`;
+  document.querySelector('.poster-shell').insertAdjacentHTML('beforeend', bottomNavMarkup);
+  document.querySelector('#pageDialog .dialog-shell').insertAdjacentHTML('beforeend', bottomNavMarkup);
+  document.querySelector('#infoDialog .info-box').insertAdjacentHTML('beforeend', bottomNavMarkup);
+  document.querySelector('#imageZoomDialog .image-zoom-shell').insertAdjacentHTML('beforeend', bottomNavMarkup);
+  setBottomNavPage('home');
+  function setBottomNavPage(key = 'home') {
+    document.querySelectorAll('.site-bottom-nav [data-nav-page]').forEach(button => {
+      if (button.dataset.navPage === key) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    });
+  }
   function showImageZoom(src, alt, focusX = 50, focusY = 50) {
     if (!src || !imageZoomDialog) return;
     $('#imageZoomImage').src = src;
@@ -97,15 +109,39 @@
   }
   function showPage(key) {
     if (key === 'instagram' && config.instagram) { window.open(config.instagram, '_blank', 'noopener,noreferrer'); return; }
-    if (key === 'instagram') { $('#infoDialog h2').textContent = 'Instagram em configuração'; $('#infoDialog p').textContent = 'O perfil oficial será conectado quando o endereço correto for fornecido.'; infoDialog.showModal(); return; }
+    if (key === 'instagram') { $('#infoDialog h2').textContent = 'Instagram em configuração'; $('#infoDialog p').textContent = 'O perfil oficial será conectado quando o endereço correto for fornecido.'; if (!infoDialog.open) infoDialog.showModal(); return; }
+    if (imageZoomDialog.open) imageZoomDialog.close();
+    if (infoDialog.open) infoDialog.close();
     $('#dialogContent').innerHTML = contentFor(key);
-    pageDialog.showModal();
+    setBottomNavPage(key);
+    if (!pageDialog.open) pageDialog.showModal();
   }
   function returnHome() {
-    pageDialog.close();
-    infoDialog.close();
+    if (pageDialog.open) pageDialog.close();
+    if (infoDialog.open) infoDialog.close();
+    if (imageZoomDialog.open) imageZoomDialog.close();
+    setBottomNavPage('home');
     if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+  document.addEventListener('click', event => {
+    const nav = event.target.closest('.site-bottom-nav');
+    if (!nav) return;
+    const more = event.target.closest('[data-nav-more]');
+    if (more) {
+      const menu = nav.querySelector('.bottom-more-menu');
+      menu.hidden = !menu.hidden;
+      more.setAttribute('aria-expanded', String(!menu.hidden));
+      return;
+    }
+    const home = event.target.closest('[data-nav-home]');
+    if (home) { returnHome(); return; }
+    const item = event.target.closest('[data-nav-page]');
+    if (item) {
+      document.querySelectorAll('.bottom-more-menu').forEach(menu => { menu.hidden = true; });
+      document.querySelectorAll('[data-nav-more]').forEach(button => button.setAttribute('aria-expanded', 'false'));
+      showPage(item.dataset.navPage);
+    }
+  });
   document.querySelectorAll('[data-page]').forEach(button => button.addEventListener('click', () => showPage(button.dataset.page)));
   $('#dialogContent').addEventListener('click', event => {
     const zoomTrigger = event.target.closest('[data-zoom-src]');
@@ -144,7 +180,7 @@
     if (digits) { const message = encodeURIComponent('Olá, Galatassarrafo FC! Gostaria de falar sobre amistosos, parcerias ou oportunidades.'); window.open(`https://wa.me/${digits}?text=${message}`, '_blank', 'noopener,noreferrer'); }
     else { $('#infoDialog h2').textContent = 'Contato em configuração'; $('#infoDialog p').textContent = 'O canal oficial será disponibilizado quando os dados do clube forem cadastrados.'; infoDialog.showModal(); }
   });
-  $('#dialogClose').addEventListener('click', () => pageDialog.close());
+  $('#dialogClose').addEventListener('click', returnHome);
   $('#imageZoomClose').addEventListener('click', () => imageZoomDialog.close());
   imageZoomDialog.addEventListener('click', event => { if (event.target === imageZoomDialog) imageZoomDialog.close(); });
   $('#imageZoomToggle').addEventListener('click', () => {
@@ -159,11 +195,14 @@
     const zoomTrigger = event.target.closest('[data-zoom-src]');
     if (zoomTrigger && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); showImageZoom(zoomTrigger.dataset.zoomSrc, zoomTrigger.dataset.zoomAlt || zoomTrigger.alt); }
   });
-  $('#infoClose').addEventListener('click', () => infoDialog.close());
+  $('#infoClose').addEventListener('click', returnHome);
   $('#dialogHome').addEventListener('click', returnHome);
   $('#infoHome').addEventListener('click', returnHome);
-  $('#infoConfirm').addEventListener('click', () => infoDialog.close());
-  for (const dialog of [pageDialog, infoDialog]) dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  $('#infoConfirm').addEventListener('click', returnHome);
+  for (const dialog of [pageDialog, infoDialog]) {
+    dialog.addEventListener('click', event => { if (event.target === dialog) returnHome(); });
+    dialog.addEventListener('cancel', event => { event.preventDefault(); returnHome(); });
+  }
   const crest = $('#crest');
   if (crest) {
     const crestFallback = $('#crestFallback'), crestNote = $('#crestNote');
