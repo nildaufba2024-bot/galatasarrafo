@@ -17,7 +17,7 @@ window.GALATASARRAFO_CONFIG = {
   titles: [],
   players: [
     { name: 'Lucas Neto', position: 'Volante', sector: 'meio-campista', photo: 'public/lucas-neto.png' },
-    { name: 'Gabriel GNR7', position: 'MCD', sector: 'meio-campista', photo: 'public/gabriel-gnr7.png' }
+    { name: 'GabrielGNR7', position: 'MCD', sector: 'meio-campista', photo: 'public/gabriel-gnr7.png' }
   ],
   vacancies: [],
   events: [],
