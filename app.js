@@ -70,10 +70,9 @@
       return `<section class="roster-page"><div class="roster-heading"><div class="dialog-kicker">GALATASARRAFO FC · PRO CLUBS</div><h2><svg aria-hidden="true" viewBox="0 0 64 48"><circle cx="32" cy="11" r="8"/><circle cx="13" cy="17" r="6"/><circle cx="51" cy="17" r="6"/><path d="M17 43c0-11 5-18 15-18s15 7 15 18v3H17zM1 42c0-9 4-15 12-15 3 0 5 1 7 3-3 4-5 9-5 16H1zM49 46c0-7-2-12-5-16 2-2 4-3 7-3 8 0 12 6 12 15v4z"/></svg> ELENCO</h2><p>Conheça nossos atletas.</p></div><nav class="roster-filters" aria-label="Filtrar elenco">${filterButtons}</nav>${cards}</section>`;
     }
     if (key === 'recruitment') {
-      const digits = (config.whatsapp || '').replace(/\D/g, '');
-      const message = encodeURIComponent('Olá, Galatassarrafo FC! Tenho interesse em uma vaga no elenco.');
-      const contactUrl = digits ? `https://wa.me/${digits}?text=${message}` : '#';
-      return `<figure class="section-poster recruitment-poster"><span class="recruitment-poster-frame"><img class="zoomable-image" data-zoom-src="public/recruitment-poster.png" data-zoom-alt="Recrutamento Galatassarrafo FC — vagas abertas" src="public/recruitment-poster.png" alt="Recrutamento Galatassarrafo FC — vagas abertas para goleiro, zagueiro e meio-campo" role="button" tabindex="0" aria-label="Ampliar imagem do Recrutamento"><a class="recruitment-contact-hotspot" href="${contactUrl}" target="_blank" rel="noopener noreferrer" aria-label="Tenho interesse em uma vaga. Falar com o Galatassarrafo FC pelo WhatsApp"></a></span><button class="poster-zoom-trigger" type="button" data-zoom-src="public/recruitment-poster.png" data-zoom-alt="Recrutamento Galatassarrafo FC — vagas abertas">AMPLIAR IMAGEM <span aria-hidden="true">⛶</span></button></figure>`;
+      const vacancies = [['goleiro','GOLEIRO'],['zagueiro','ZAGUEIRO'],['meio-campo','MEIO-CAMPO']];
+      const vacancyButtons = vacancies.map(([value, label]) => `<button class="recruitment-position-hotspot" type="button" data-recruitment-position="${value}" aria-label="Selecionar vaga de ${label.toLowerCase()}" aria-pressed="false"></button>`).join('');
+      return `<figure class="section-poster recruitment-poster" data-recruitment-selection><p class="recruitment-instruction">SELECIONE UMA VAGA NA ARTE</p><span class="recruitment-poster-frame"><img class="zoomable-image" data-zoom-src="public/recruitment-poster.png" data-zoom-alt="Recrutamento Galatassarrafo FC — vagas abertas" src="public/recruitment-poster.png" alt="Recrutamento Galatassarrafo FC — toque em Goleiro, Zagueiro ou Meio-Campo para selecionar uma vaga" role="button" tabindex="0" aria-label="Ampliar imagem do Recrutamento">${vacancyButtons}<button class="recruitment-contact-hotspot" type="button" data-recruitment-contact aria-label="Interessado? Falar pelo WhatsApp sobre a vaga selecionada"></button></span><p class="recruitment-selection-status" aria-live="polite">Toque em Goleiro, Zagueiro ou Meio-Campo para selecionar.</p><button class="poster-zoom-trigger" type="button" data-zoom-src="public/recruitment-poster.png" data-zoom-alt="Recrutamento Galatassarrafo FC — vagas abertas">AMPLIAR IMAGEM <span aria-hidden="true">⛶</span></button></figure>`;
     }
     if (key === 'lineup') {
       return `<figure class="section-poster"><img class="zoomable-image" data-zoom-src="public/lineup-poster.png" data-zoom-alt="Escalação do Galatassarrafo FC, formação 3–5–2" src="public/lineup-poster.png" alt="Escalação do Galatassarrafo FC — formação 3–5–2 com jogadores titulares e reservas" role="button" tabindex="0" aria-label="Ampliar imagem da Escalação"><button class="poster-zoom-trigger" type="button" data-zoom-src="public/lineup-poster.png" data-zoom-alt="Escalação do Galatassarrafo FC — formação 3–5–2">AMPLIAR IMAGEM <span aria-hidden="true">⛶</span></button></figure>`;
@@ -147,6 +146,38 @@
   });
   document.querySelectorAll('[data-page]').forEach(button => button.addEventListener('click', () => showPage(button.dataset.page)));
   $('#dialogContent').addEventListener('click', event => {
+    const vacancyButton = event.target.closest('[data-recruitment-position]');
+    if (vacancyButton) {
+      const figure = vacancyButton.closest('[data-recruitment-selection]');
+      figure.dataset.selectedPosition = vacancyButton.dataset.recruitmentPosition;
+      figure.querySelectorAll('[data-recruitment-position]').forEach(button => {
+        const selected = button === vacancyButton;
+        button.setAttribute('aria-pressed', String(selected));
+        button.classList.toggle('is-selected', selected);
+      });
+      figure.querySelector('.recruitment-selection-status').textContent = `Vaga selecionada: ${vacancyButton.dataset.recruitmentPosition}. Toque em “Interessado?” para falar pelo WhatsApp.`;
+      return;
+    }
+    const recruitmentContact = event.target.closest('[data-recruitment-contact]');
+    if (recruitmentContact) {
+      const figure = recruitmentContact.closest('[data-recruitment-selection]');
+      const selectedPosition = figure.dataset.selectedPosition;
+      if (!selectedPosition) {
+        figure.querySelector('.recruitment-selection-status').textContent = 'Selecione primeiro uma vaga: Goleiro, Zagueiro ou Meio-Campo.';
+        figure.querySelector('[data-recruitment-position]')?.focus();
+        return;
+      }
+      const digits = (config.whatsapp || '').replace(/\D/g, '');
+      if (digits) {
+        const message = encodeURIComponent(`Oi, eu jogo de ${selectedPosition}, tenho interesse em fazer um teste.`);
+        window.open(`https://wa.me/${digits}?text=${message}`, '_blank', 'noopener,noreferrer');
+      } else {
+        $('#infoDialog h2').textContent = 'Contato em configuração';
+        $('#infoDialog p').textContent = 'O canal oficial será disponibilizado quando os dados do clube forem cadastrados.';
+        infoDialog.showModal();
+      }
+      return;
+    }
     const zoomTrigger = event.target.closest('[data-zoom-src]');
     if (zoomTrigger) {
       const image = zoomTrigger.matches('img') ? zoomTrigger : zoomTrigger.closest('figure')?.querySelector('img');

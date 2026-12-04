@@ -42,7 +42,16 @@ body.poster-page{background:#050910!important;background-image:none!important}
 .dialog-content{clear:none;line-height:normal}
 .section-poster{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;margin:0;width:100%}
 .recruitment-poster-frame{position:relative;display:block;width:fit-content;max-width:100%;line-height:0}
-.recruitment-contact-hotspot{position:absolute;left:16%;top:79%;width:69%;height:9%;border-radius:999px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.recruitment-instruction,.recruitment-selection-status{margin:0;color:#c7d4e3;text-align:center;font-size:10px;font-weight:850;letter-spacing:.12em;line-height:1.35}
+.recruitment-instruction{color:#f0c56c}
+.recruitment-selection-status{min-height:14px;letter-spacing:.04em}
+.recruitment-position-hotspot{position:absolute;top:39%;height:27.5%;width:30.6%;border:1px solid transparent;border-radius:clamp(12px,2.5vw,30px);background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,box-shadow .15s}
+.recruitment-position-hotspot[data-recruitment-position="goleiro"]{left:4.5%}
+.recruitment-position-hotspot[data-recruitment-position="zagueiro"]{left:34.7%}
+.recruitment-position-hotspot[data-recruitment-position="meio-campo"]{left:64.8%}
+.recruitment-position-hotspot:hover{background:#ffffff12;border-color:#ffffff55}
+.recruitment-position-hotspot.is-selected{border:3px solid #fff;background:#ffffff10;box-shadow:0 0 0 2px #f3b83c,0 0 18px #ffc94a99,inset 0 0 20px #ffd66a2e}
+.recruitment-contact-hotspot{position:absolute;left:16%;top:79%;width:69%;height:9%;z-index:2;border:0;border-radius:999px;background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .recruitment-contact-hotspot:hover{background:#ffffff12}
 .recruitment-contact-hotspot:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .section-poster img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(94dvh - 84px);object-fit:contain;border-radius:10px}
