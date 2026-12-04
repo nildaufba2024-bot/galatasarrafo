@@ -4,7 +4,7 @@ window.GALATASARRAFO_CONFIG = {
   timezone: 'America/Bahia',
   crest: 'public/crest.png',
   instagram: 'https://www.instagram.com/galatasarrafoclub?knvt=Znh1emdkOXNod3gw',
-  whatsapp: '',
+  whatsapp: '5571992417737',
   schedule: [
     { day: 1, start: '21:30', end: '23:40' },
     { day: 2, start: '21:30', end: '23:40' },
