@@ -41,6 +41,10 @@ body.poster-page{background:#050910!important;background-image:none!important}
 .dialog-close:hover,.dialog-close:focus-visible{border-color:#f4f6fa;color:#fff;outline:none}
 .dialog-content{clear:none;line-height:normal}
 .section-poster{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;margin:0;width:100%}
+.recruitment-poster-frame{position:relative;display:block;width:fit-content;max-width:100%;line-height:0}
+.recruitment-contact-hotspot{position:absolute;left:16%;top:79%;width:69%;height:9%;border-radius:999px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.recruitment-contact-hotspot:hover{background:#ffffff12}
+.recruitment-contact-hotspot:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .section-poster img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(94dvh - 84px);object-fit:contain;border-radius:10px}
 .zoomable-image{cursor:zoom-in;transition:filter .16s,transform .16s}
 .zoomable-image:hover{filter:brightness(1.06)}
