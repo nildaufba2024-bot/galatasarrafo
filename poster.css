@@ -45,12 +45,12 @@ body.poster-page{background:#050910!important;background-image:none!important}
 .recruitment-instruction,.recruitment-selection-status{margin:0;color:#c7d4e3;text-align:center;font-size:10px;font-weight:850;letter-spacing:.12em;line-height:1.35}
 .recruitment-instruction{color:#f0c56c}
 .recruitment-selection-status{min-height:14px;letter-spacing:.04em}
-.recruitment-position-hotspot{position:absolute;top:39%;height:27.5%;width:30.6%;border:1px solid transparent;border-radius:clamp(12px,2.5vw,30px);background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,box-shadow .15s}
-.recruitment-position-hotspot[data-recruitment-position="goleiro"]{left:4.5%}
-.recruitment-position-hotspot[data-recruitment-position="zagueiro"]{left:34.7%}
-.recruitment-position-hotspot[data-recruitment-position="meio-campo"]{left:64.8%}
+.recruitment-position-hotspot{position:absolute;top:39%;height:27.5%;width:30%;border:1px solid transparent;border-radius:clamp(12px,2.5vw,30px);background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,box-shadow .15s}
+.recruitment-position-hotspot[data-recruitment-position="goleiro"]{left:4.5%;width:30%}
+.recruitment-position-hotspot[data-recruitment-position="zagueiro"]{left:34.8%;width:29.7%}
+.recruitment-position-hotspot[data-recruitment-position="meio-campo"]{left:64.8%;width:30%}
 .recruitment-position-hotspot:hover{background:#ffffff12;border-color:#ffffff55}
-.recruitment-position-hotspot.is-selected{border:3px solid #fff;background:#ffffff10;box-shadow:0 0 0 2px #f3b83c,0 0 18px #ffc94a99,inset 0 0 20px #ffd66a2e}
+.recruitment-position-hotspot.is-selected{border:2px solid #fff;background:#ffffff08;box-shadow:inset 0 0 0 2px #f3b83c,inset 0 0 18px #ffd66a24}
 .recruitment-contact-hotspot{position:absolute;left:16%;top:79%;width:69%;height:9%;z-index:2;border:0;border-radius:999px;background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .recruitment-contact-hotspot:hover{background:#ffffff12}
 .recruitment-contact-hotspot:focus-visible{outline:2px solid #fff;outline-offset:3px}
