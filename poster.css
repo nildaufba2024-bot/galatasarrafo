@@ -26,6 +26,8 @@ body.poster-page{background:#050910!important;background-image:none!important}
 .hotspot-instagram{left:4.95%;top:70.72%;width:44.05%;height:7.4%;border-radius:clamp(10px,2.2vw,22px)}
 .hotspot-results{left:50.75%;top:70.72%;width:44.25%;height:7.4%;border-radius:clamp(10px,2.2vw,22px)}
 .hotspot-contact{left:4.8%;top:79.85%;width:90.5%;height:8.15%;border-radius:999px}
+.hotspot-contact::after{inset:2px;border:0;border-radius:inherit;background:linear-gradient(105deg,transparent 12%,rgba(255,255,255,.13) 50%,transparent 88%);box-shadow:none}
+.hotspot-contact:active::after,.hotspot-contact:focus-visible::after{inset:2px;border:0;box-shadow:inset 0 0 0 1px rgba(226,255,237,.24)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .page-dialog,.info-dialog{line-height:normal}
 .page-dialog,.info-dialog{width:min(calc(100% - 16px),540px);max-height:min(94dvh,900px);overflow:hidden}
