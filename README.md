@@ -14,7 +14,7 @@ Depois da importação, cada push para a branch `main` gera um novo deploy pela 
 
 ## Configuração oficial
 
-A tela inicial exibe a imagem enviada em `public/reference-atmosphere.png`; os cartões são botões reais sobre a arte. Títulos abre `public/titles-poster.png`, Recrutamento abre `public/recruitment-poster.png` e Escalação abre `public/lineup-poster.png`; as imagens podem ser ampliadas. Na arte de Recrutamento, a pessoa escolhe entre Goleiro, Zagueiro ou Meio-Campo e a faixa “Interessado?” abre o WhatsApp com uma mensagem que identifica a vaga selecionada. O escudo separado está em `public/crest.png`. O Instagram oficial e o WhatsApp oficial estão configurados em `data/client-config.js`; o botão de contato da página inicial abre uma conversa com a mensagem inicial do clube.
+A tela inicial exibe a imagem enviada em `public/reference-atmosphere.png`; os cartões são botões reais sobre a arte. Títulos abre `public/titles-poster.png`, Recrutamento abre `public/recruitment-poster.png` e Escalação abre `public/lineup-poster.png`; as imagens podem ser ampliadas. Na arte de Recrutamento, a pessoa toca na própria posição e um X vermelho marca a vaga escolhida; a faixa “Interessado?” abre o WhatsApp com uma mensagem que identifica a posição selecionada. O escudo separado está em `public/crest.png`. O Instagram oficial e o WhatsApp oficial estão configurados em `data/client-config.js`; o botão de contato da página inicial abre uma conversa com a mensagem inicial do clube.
 
 As exceções de horário usam datas `AAAA-MM-DD` e substituem a agenda recorrente naquela data. Fechamento: `{ date: 'AAAA-MM-DD', closed: true }`. Horário extraordinário: `{ date: 'AAAA-MM-DD', start: '20:00', end: '23:00' }`.
 
