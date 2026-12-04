@@ -43,7 +43,7 @@ body.poster-page{background:#050910!important;background-image:none!important}
 .section-poster{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;margin:0;width:100%}
 .recruitment-poster-frame{position:relative;display:block;width:fit-content;max-width:100%;line-height:0}
 .recruitment-instruction,.recruitment-selection-status{margin:0;color:#c7d4e3;text-align:center;font-size:10px;font-weight:850;letter-spacing:.12em;line-height:1.35}
-.recruitment-instruction{color:#f0c56c}
+.recruitment-instruction{color:#f5d17d;font-size:clamp(18px,5.1vw,30px);font-weight:1000;letter-spacing:.045em;line-height:1.05;white-space:nowrap;text-shadow:0 2px 5px #000,0 0 12px #f2bd5c66}
 .recruitment-selection-status{min-height:14px;letter-spacing:.04em}
 .recruitment-position-hotspot{position:absolute;top:39%;height:27.5%;width:30%;border:1px solid transparent;border-radius:clamp(12px,2.5vw,30px);background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,box-shadow .15s}
 .recruitment-position-hotspot[data-recruitment-position="goleiro"]{left:4.5%;width:30%}
